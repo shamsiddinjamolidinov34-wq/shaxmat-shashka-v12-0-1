@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121417">
+
+    <!-- 1. SHASHKA SETUP SCREEN -->
+    <ScrollView
+        android:id="@+id/layoutShashkaSetup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <Button
+                android:id="@+id/btnShashkaBackToLauncher"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:backgroundTint="#374151"
+                android:text="⬅️ O'yin tanlash menyusiga qaytish" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="⚫⚪ Shashka — Sozlamalar"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Mode Selection with explicit Yoqilgan / O'chiq labels -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="O'yin turi:"
+                android:textColor="#FACC15"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnModeBot"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:text="🤖 Bot bilan o'ynash — Yoqilgan" />
+
+            <Button
+                android:id="@+id/btnModeTwo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="#262A33"
+                android:text="👥 Ikki kishi bitta telefonda — O'chiq" />
+
+            <Button
+                android:id="@+id/btnModeOnline"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="#262A33"
+                android:text="🌐 Onlayn o'ynash — O'chiq" />
+
+            <!-- Color Selection with explicit Tanlangan / Tanlanmagan labels -->
+            <LinearLayout
+                android:id="@+id/layoutShashkaColorSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="O'ynash uchun donani tanlang:"
+                    android:textColor="#FACC15"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnColorWhite"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:text="⬜ Oq donalar — Tanlangan" />
+
+                <Button
+                    android:id="@+id/btnColorBlack"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#262A33"
+                    android:text="⬛ Qora donalar — Tanlanmagan" />
+
+                <Button
+                    android:id="@+id/btnColorRandom"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#262A33"
+                    android:text="🎲 Tasodifiy — Tanlanmagan" />
+            </LinearLayout>
+
+            <!-- Board Theme -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Doska ko'rinishi (zaif ko'ruvchilar uchun):"
+                android:textColor="#E5E7EB"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerShashkaTheme"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="#262A33" />
+
+            <CheckBox
+                android:id="@+id/cbShashkaTts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:checked="true"
+                android:text="🗣️ Ovozli o'qish (TTS sintezator) yoqilgan"
+                android:textColor="#FFFFFF" />
+
+            <!-- Time Controls -->
+            <CheckBox
+                android:id="@+id/cbShashkaClockEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:checked="true"
+                android:text="Vaqt nazoratini yoqish"
+                android:textColor="#FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/etShashkaMinutes"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="#2A303C"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:text="10"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" daq  "
+                    android:textColor="#FFFFFF" />
+
+                <EditText
+                    android:id="@+id/etShashkaSeconds"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="#2A303C"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:text="0"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" sek"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/cbShashkaIncEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="false"
+                android:text="Har yurishda avtomatik vaqt qo'shilsin (ixtiyoriy)"
+                android:textColor="#FACC15" />
+
+            <LinearLayout
+                android:id="@+id/layoutShashkaIncParams"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="#1E222B"
+                android:padding="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etShashkaIncValue"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C"
+                        android:inputType="number"
+                        android:padding="8dp"
+                        android:text="5"
+                        android:textColor="#FFFFFF" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <Spinner
+                        android:id="@+id/spinnerShashkaIncUnit"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Nechanchi yurishdan keyin avtomatik vaqt qo'shila boshlansin?"
+                    android:textColor="#E5E7EB" />
+
+                <EditText
+                    android:id="@+id/etShashkaIncStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="4dp"
+                    android:background="#2A303C"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:text="1"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <!-- Online Lobby -->
+            <LinearLayout
+                android:id="@+id/layoutShashkaOnlineLobby"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:paddingTop="8dp">
+
+                <EditText
+                    android:id="@+id/etShashkaServerUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="#2A303C"
+                    android:padding="8dp"
+                    android:text="wss://broker.emqx.io:8084/mqtt"
+                    android:textColor="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btnShashkaConnect"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:text="Serverga ulanish" />
+
+                <Button
+                    android:id="@+id/btnShashkaCreateRoom"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:enabled="false"
+                    android:text="Yangi xona yaratish" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp">
+
+                    <EditText
+                        android:id="@+id/etShashkaRoomCode"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="#2A303C"
+                        android:hint="Xona kodi (A1B2C3)"
+                        android:padding="8dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#9CA3AF" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/btnShashkaJoinRoom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="46dp"
+                        android:enabled="false"
+                        android:text="Kirish" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvShashkaOnlineStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="6dp"
+                    android:text="Holat: Ulanmagan"
+                    android:textColor="#FACC15" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnStartShashka"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#0F766E"
+                android:text="▶ Shashka o'yinini boshlash"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 2. FULL-SCREEN SHASHKA GAMEPLAY SCREEN -->
+    <ScrollView
+        android:id="@+id/layoutShashkaGame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tvShashkaWhiteClock"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:padding="8dp"
+                    android:text="⬜ Oq: 10:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Space
+                    android:layout_width="6dp"
+                    android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/tvShashkaBlackClock"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:padding="8dp"
+                    android:text="⬛ Qora: 10:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvShashkaStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1E293B"
+                android:padding="8dp"
+                android:text="Navbat: OQLAR"
+                android:textColor="#FACC15"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:accessibilityLiveRegion="polite" />
+
+            <uz.shaxmat.accessible.ShashkaBoardView
+                android:id="@+id/shashkaBoardView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp" />
+
+            <CheckBox
+                android:id="@+id/cbShashkaClockSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="⏱️ Soat ovozini yoqish"
+                android:textColor="#93C5FD" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp">
+
+                <Button
+                    android:id="@+id/btnShashkaVoice"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🗣️ Ovozli yurish" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnShashkaMic"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="🎤 Mikrofon" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnShashkaFlip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔄"
+                    android:contentDescription="Doskani aylantirish" />
+
+                <Space
+                    android:layout_width="4dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnShashkaSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚙️"
+                    android:contentDescription="Shashka sozlamalariga qaytish" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etShashkaMoveInput"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="#232730"
+                    android:hint="Yurish (masalan: a3 b4)"
+                    android:padding="8dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#9CA3AF"
+                    android:inputType="text" />
+
+                <Space
+                    android:layout_width="6dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnShashkaSubmitMove"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="Yurish" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
